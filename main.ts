@@ -18,6 +18,18 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// A review needs a rating and a reason for docking the fifth star.
+const rating = LINE.match(/^(Four) stars:/);
+if (!rating) throw new Error("review must open with its star rating");
+const praise = LINE.includes("turns me toward the light");
+const complaint = LINE.includes("complaints in yellow");
+if (!praise || !complaint) {
+  throw new Error("review needs both the praise and the complaint");
+}
+const dockedStars = 5 - 4;
+console.log(`Review check passed: ${rating[1]} stars, ${dockedStars} docked.`);
+console.log("Reason recorded: good light, long absences, yellow leaves.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
